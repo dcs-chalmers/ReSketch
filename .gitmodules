@@ -1,0 +1,9 @@
+[submodule "src/frequency_summary/geometric_sketch"]
+	path = src/frequency_summary/geometric_sketch
+	url = https://github.com/ThrowAndAway/GS.git
+[submodule "src/frequency_summary/elastic_sketch"]
+	path = src/frequency_summary/elastic_sketch
+	url = https://github.com/BlockLiu/ElasticSketchCode.git
+[submodule "src/frequency_summary/distributed_sketch"]
+	path = src/frequency_summary/distributed_sketch
+	url = https://github.com/dorh/Distributed-Sketch.git

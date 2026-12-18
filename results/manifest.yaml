@@ -1,0 +1,102 @@
+# Manifest of bundled paper plots and raw experimental results.
+# Regenerate all camera-ready (acmsmall) plots from raw/:
+#   bash scripts/visualize_camera_ready.sh results/raw <out_dir>
+
+figures:
+  sensitivity_combined:
+    pdf: sensitivity_combined.pdf
+    script: scripts/visualize_sensitivity_single.py
+    layout: acmsmall
+    memory_budget_kb: 512
+    inputs:
+      zipf05: raw/zipf05/sensitivity_results.json
+      caida: raw/sensitivity_results.json
+      imc: raw/imc/sensitivity_results.json
+      zipf15: raw/zipf15/sensitivity_results.json
+
+  performance_breakdown:
+    pdf: performance_breakdown.pdf
+    script: scripts/visualize_performance_breakdown.py
+    layout: acmsmall
+    inputs:
+      caida: raw/performance_breakdown_results.json
+
+  expansion_shrinking_combined:
+    pdf: expansion_shrinking_combined.pdf
+    script: scripts/visualize_expansion_shrinking_combined.py
+    layout: acmsmall
+    inputs:
+      caida: raw/expansion_shrinking_results.json
+      imc: raw/imc/expansion_shrinking_results.json
+
+  merge_quantiles_ratio:
+    pdf: merge_quantiles_ratio.pdf
+    script: scripts/visualize_merge_quantiles_ratio.py
+    layout: acmsmall
+    options: ["--show-elastic"]
+    inputs:
+      caida: raw/merge_results.json
+
+  partition_quantiles_ratio:
+    pdf: partition_quantiles_ratio.pdf
+    script: scripts/visualize_partition_quantiles_ratio.py
+    layout: acmsmall
+    inputs:
+      caida: raw/partition_results.json
+
+distributed_poc:
+  description: Mininet local, distributed, and contention Proof-of-Concept runs (CAIDA).
+  scenarios:
+    local:
+      resketch:
+        results: raw/mininet_local_resketch_results.json
+        config: raw/mininet_local_resketch/config.yaml
+      elastic:
+        results: raw/mininet_local_elastic_results.json
+        config: raw/mininet_local_elastic/config.yaml
+      cms:
+        results: raw/mininet_local_cms_results.json
+        config: raw/mininet_local_cms/config.yaml
+      dcms:
+        results: raw/mininet_local_dcms_results.json
+        config: raw/mininet_local_dcms/config.yaml
+      gs:
+        results: raw/mininet_local_gs_results.json
+        config: raw/mininet_local_gs/config.yaml
+    distributed:
+      resketch:
+        results: raw/mininet_distributed_resketch_results.json
+        config: raw/mininet_distributed_resketch/config.yaml
+      elastic:
+        results: raw/mininet_distributed_elastic_results.json
+        config: raw/mininet_distributed_elastic/config.yaml
+      cms:
+        results: raw/mininet_distributed_cms_results.json
+        config: raw/mininet_distributed_cms/config.yaml
+      dcms:
+        results: raw/mininet_distributed_dcms_results.json
+        config: raw/mininet_distributed_dcms/config.yaml
+      gs:
+        results: raw/mininet_distributed_gs_results.json
+        config: raw/mininet_distributed_gs/config.yaml
+    distributed_contention:
+      resketch:
+        results: raw/mininet_distributed_resketch_contention_results.json
+        config: raw/mininet_distributed_resketch_contention/config.yaml
+        background_traffic: raw/mininet_distributed_resketch_contention/background_traffic.json
+      elastic:
+        results: raw/mininet_distributed_elastic_contention_results.json
+        config: raw/mininet_distributed_elastic_contention/config.yaml
+        background_traffic: raw/mininet_distributed_elastic_contention/background_traffic.json
+      cms:
+        results: raw/mininet_distributed_cms_contention_results.json
+        config: raw/mininet_distributed_cms_contention/config.yaml
+        background_traffic: raw/mininet_distributed_cms_contention/background_traffic.json
+      dcms:
+        results: raw/mininet_distributed_dcms_contention_results.json
+        config: raw/mininet_distributed_dcms_contention/config.yaml
+        background_traffic: raw/mininet_distributed_dcms_contention/background_traffic.json
+      gs:
+        results: raw/mininet_distributed_gs_contention_results.json
+        config: raw/mininet_distributed_gs_contention/config.yaml
+        background_traffic: raw/mininet_distributed_gs_contention/background_traffic.json

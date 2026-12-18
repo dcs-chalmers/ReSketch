@@ -1,0 +1,168 @@
+{
+  "config": {
+    "sketch_config": {
+      "sketch_type": "dcms",
+      "depth": 4,
+      "is_same_seed": false
+    },
+    "sketches": {
+      "dcms_A": {
+        "memory_budget_kb": 256,
+        "node": "worker1",
+        "operation": "create",
+        "sketch_type": "dcms",
+        "status": "completed"
+      },
+      "dcms_B": {
+        "memory_budget_kb": 512,
+        "node": "worker1",
+        "operation": "expand",
+        "sketch_type": "dcms",
+        "source": "dcms_A",
+        "sources": [
+          "dcms_A"
+        ],
+        "status": "completed"
+      },
+      "dcms_C": {
+        "memory_budget_kb": 192,
+        "node": "worker1",
+        "operation": "shrink",
+        "sketch_type": "dcms",
+        "source": "dcms_B",
+        "sources": [
+          "dcms_B"
+        ],
+        "status": "failed",
+        "error": "Operation failed: DCMS cannot shrink below its initial allocation"
+      },
+      "dcms_D": {
+        "memory_budget_kb": 320,
+        "node": "worker2",
+        "operation": "create",
+        "sketch_type": "dcms",
+        "status": "completed"
+      },
+      "dcms_E": {
+        "memory_budget_kb": 512,
+        "node": "worker1",
+        "operation": "merge",
+        "sketch_type": "dcms",
+        "source": "dcms_C",
+        "sources": [
+          "dcms_C",
+          "dcms_D"
+        ],
+        "status": "not_executed"
+      },
+      "dcms_F": {
+        "memory_budget_kb": 384,
+        "node": "worker1",
+        "operation": "split",
+        "sketch_type": "dcms",
+        "source": "dcms_E",
+        "sources": [
+          "dcms_E"
+        ],
+        "status": "not_executed"
+      },
+      "dcms_G": {
+        "memory_budget_kb": 128,
+        "node": "worker2",
+        "operation": "split",
+        "sketch_type": "dcms",
+        "source": "dcms_E",
+        "sources": [
+          "dcms_E"
+        ],
+        "status": "not_executed"
+      }
+    },
+    "waves": [
+      [
+        "dcms_A",
+        "dcms_D"
+      ],
+      [
+        "dcms_B"
+      ],
+      [
+        "dcms_C"
+      ],
+      [
+        "dcms_E"
+      ],
+      [
+        "dcms_F",
+        "dcms_G"
+      ]
+    ]
+  },
+  "metadata": {
+    "dag_name": "distributed_dag",
+    "distributed": true,
+    "repetitions": 1,
+    "master_seed": 2912424391,
+    "timestamp": 1792914946,
+    "success": false,
+    "original_yaml_file": "config.yaml",
+    "error": "Operation failed: DCMS cannot shrink below its initial allocation"
+  },
+  "results": [
+    {
+      "checkpoints": [
+        [
+          {
+            "aae": 20.619453002200565,
+            "aae_variance": 200.97517140780383,
+            "are": 13.537197945170211,
+            "are_variance": 186.10964589883528,
+            "items_processed": 2000000,
+            "memory_kb": 256,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "dcms_A",
+            "throughput_mops": 12.092822205614073
+          },
+          {
+            "aae": 48.4083892916303,
+            "aae_variance": 824.1475120432406,
+            "are": 31.54522974186371,
+            "are_variance": 843.4484727800586,
+            "items_processed": 2000000,
+            "memory_kb": 256,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "dcms_B",
+            "throughput_mops": 12.12114424280436
+          },
+          {
+            "aae": 15.539375086659554,
+            "aae_variance": 123.26699926827072,
+            "are": 10.117433512038211,
+            "are_variance": 108.30651671786056,
+            "items_processed": 2000000,
+            "memory_kb": 320,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "dcms_D",
+            "throughput_mops": 12.121096493297694
+          }
+        ]
+      ],
+      "structural_operations": [
+        [
+          {
+            "aae": 20.619453002200565,
+            "aae_variance": 200.97517140780383,
+            "are": 13.537197945170211,
+            "are_variance": 186.10964589883528,
+            "memory_kb": 256,
+            "metrics_latency_s": 0.018930604,
+            "network_latency_s": 0.020524755000000002,
+            "operation": "expand",
+            "operation_latency_s": 1.028e-06,
+            "sketch_name": "dcms_B"
+          }
+        ]
+      ]
+    }
+  ]
+}

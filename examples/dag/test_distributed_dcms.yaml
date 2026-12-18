@@ -1,0 +1,87 @@
+distributed:
+  coordinator_ip: "127.0.0.1"
+  coordinator_port: 5000
+  
+nodes:
+  worker1:
+    ip: "127.0.0.1"
+    port: 5001
+    role: "worker"
+  worker2:
+    ip: "127.0.0.1"
+    port: 5002
+    role: "worker"
+
+datasets:
+  caida_full:
+    dataset_type: "caida_full"
+    caida_path: "data/CAIDA/caida_20180315-125910_5tuple.txt"
+    stream_size: 10000000
+
+sketches:
+  # Create and ingest sketch A on worker1
+  dcms_A:
+    operation: "create"
+    sketch_type: "dcms"
+    node: "worker1"
+    memory_budget_kb: 256
+    datasets:
+      - {dataset: "caida_full", num_items: 2000000, start_offset: 0}
+
+  # Expand A to B on worker1
+  dcms_B:
+    operation: "expand"
+    sketch_type: "dcms"
+    node: "worker1"
+    memory_budget_kb: 512
+    source: "dcms_A"
+    datasets:
+      - {dataset: "caida_full", num_items: 2000000, start_offset: 2000000}
+
+  # Shrink B to C on worker1
+  dcms_C:
+    operation: "shrink"
+    sketch_type: "dcms"
+    node: "worker1"
+    memory_budget_kb: 192
+    source: "dcms_B"
+    datasets:
+      - {dataset: "caida_full", num_items: 2000000, start_offset: 4000000}
+
+  # Create separate sketch D on worker2
+  dcms_D:
+    operation: "create"
+    sketch_type: "dcms"
+    node: "worker2"
+    memory_budget_kb: 320
+    datasets:
+      - {dataset: "caida_full", num_items: 2000000, start_offset: 6000000}
+
+  # Merge C and D into E on worker1 (requires cross-worker transfer)
+  dcms_E:
+    operation: "merge"
+    sketch_type: "dcms"
+    node: "worker1"
+    sources: ["dcms_C", "dcms_D"]
+    memory_budget_kb: 512
+    datasets:
+      - {dataset: "caida_full", num_items: 2000000, start_offset: 8000000}
+
+  # Split E into F and G on worker1
+  dcms_F:
+    operation: "split"
+    sketch_type: "dcms"
+    node: "worker1"
+    memory_budget_kb: 384
+    source: "dcms_E"
+    datasets:
+      - {dataset: "caida_full", num_items: 0, start_offset: 0}
+
+  dcms_G:
+    operation: "split"
+    sketch_type: "dcms"
+    node: "worker2"
+    memory_budget_kb: 128
+    source: "dcms_E"
+    datasets:
+      - {dataset: "caida_full", num_items: 0, start_offset: 0}

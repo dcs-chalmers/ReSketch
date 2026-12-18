@@ -1,0 +1,16 @@
+CompileFlags:
+  CompilationDatabase: build/release
+  # MacOS: these flags should be added to ~/Library/Preferences/clangd/config.yaml on new machines
+  # Add:
+  # - -isystem
+  # - /opt/homebrew/opt/gcc@14/include/c++/14
+  # - -isystem
+  # - /opt/homebrew/opt/gcc@14/include/c++/14/aarch64-apple-darwin24
+  # - -isystem
+  # - /opt/homebrew/opt/gcc@14/include/c++/14/backward
+  # - -isystem
+  # - /opt/homebrew/opt/gcc@14/lib/gcc/14/gcc/aarch64-apple-darwin24/14/include
+  # - -isystem
+  # - /opt/homebrew/opt/gcc@14/lib/gcc/14/gcc/aarch64-apple-darwin24/14/include-fixed
+Index:
+  StandardLibrary: Yes

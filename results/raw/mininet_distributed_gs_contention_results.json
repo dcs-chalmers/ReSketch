@@ -1,0 +1,168 @@
+{
+  "config": {
+    "sketch_config": {
+      "sketch_type": "gs",
+      "depth": 4,
+      "branching_factor": 2
+    },
+    "sketches": {
+      "gs_A": {
+        "memory_budget_kb": 256,
+        "node": "worker1",
+        "operation": "create",
+        "sketch_type": "gs",
+        "status": "completed"
+      },
+      "gs_B": {
+        "memory_budget_kb": 512,
+        "node": "worker1",
+        "operation": "expand",
+        "sketch_type": "gs",
+        "source": "gs_A",
+        "sources": [
+          "gs_A"
+        ],
+        "status": "completed"
+      },
+      "gs_C": {
+        "memory_budget_kb": 192,
+        "node": "worker1",
+        "operation": "shrink",
+        "sketch_type": "gs",
+        "source": "gs_B",
+        "sources": [
+          "gs_B"
+        ],
+        "status": "failed",
+        "error": "Operation failed: GS cannot undo its initial allocation"
+      },
+      "gs_D": {
+        "memory_budget_kb": 320,
+        "node": "worker2",
+        "operation": "create",
+        "sketch_type": "gs",
+        "status": "completed"
+      },
+      "gs_E": {
+        "memory_budget_kb": 512,
+        "node": "worker1",
+        "operation": "merge",
+        "sketch_type": "gs",
+        "source": "gs_C",
+        "sources": [
+          "gs_C",
+          "gs_D"
+        ],
+        "status": "not_executed"
+      },
+      "gs_F": {
+        "memory_budget_kb": 384,
+        "node": "worker1",
+        "operation": "split",
+        "sketch_type": "gs",
+        "source": "gs_E",
+        "sources": [
+          "gs_E"
+        ],
+        "status": "not_executed"
+      },
+      "gs_G": {
+        "memory_budget_kb": 128,
+        "node": "worker2",
+        "operation": "split",
+        "sketch_type": "gs",
+        "source": "gs_E",
+        "sources": [
+          "gs_E"
+        ],
+        "status": "not_executed"
+      }
+    },
+    "waves": [
+      [
+        "gs_A",
+        "gs_D"
+      ],
+      [
+        "gs_B"
+      ],
+      [
+        "gs_C"
+      ],
+      [
+        "gs_E"
+      ],
+      [
+        "gs_F",
+        "gs_G"
+      ]
+    ]
+  },
+  "metadata": {
+    "dag_name": "distributed_dag",
+    "distributed": true,
+    "repetitions": 1,
+    "master_seed": 940584165,
+    "timestamp": 1792914993,
+    "success": false,
+    "original_yaml_file": "config.yaml",
+    "error": "Operation failed: GS cannot undo its initial allocation"
+  },
+  "results": [
+    {
+      "checkpoints": [
+        [
+          {
+            "aae": 20.546155297076393,
+            "aae_variance": 192.7344085128209,
+            "are": 13.456140457382144,
+            "are_variance": 177.96951957072395,
+            "items_processed": 2000000,
+            "memory_kb": 256,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "gs_A",
+            "throughput_mops": 8.804353555615732
+          },
+          {
+            "aae": 39.872671570810255,
+            "aae_variance": 609.8341160962377,
+            "are": 25.951082921070764,
+            "are_variance": 596.1134355244312,
+            "items_processed": 2000000,
+            "memory_kb": 512,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "gs_B",
+            "throughput_mops": 5.115757807358784
+          },
+          {
+            "aae": 15.575407375255457,
+            "aae_variance": 126.37087586039596,
+            "are": 10.13945852740523,
+            "are_variance": 111.49711440476993,
+            "items_processed": 2000000,
+            "memory_kb": 320,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "gs_D",
+            "throughput_mops": 8.637105926913803
+          }
+        ]
+      ],
+      "structural_operations": [
+        [
+          {
+            "aae": 20.546155297076393,
+            "aae_variance": 192.7344085128209,
+            "are": 13.456140457382144,
+            "are_variance": 177.96951957072395,
+            "memory_kb": 512,
+            "metrics_latency_s": 0.063554591,
+            "network_latency_s": 0.020455302999999994,
+            "operation": "expand",
+            "operation_latency_s": 0.000288535,
+            "sketch_name": "gs_B"
+          }
+        ]
+      ]
+    }
+  ]
+}

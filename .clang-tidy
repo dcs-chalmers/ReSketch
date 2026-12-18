@@ -1,0 +1,4 @@
+Checks: '-*,modernize-*,-modernize-*'
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*'
+FormatStyle: none

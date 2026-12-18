@@ -1,0 +1,213 @@
+{
+  "config": {
+    "sketch_config": {
+      "sketch_type": "elastic",
+      "heavy_ratio": 0.25
+    },
+    "sketches": {
+      "elastic_A": {
+        "memory_budget_kb": 256,
+        "node": "worker1",
+        "operation": "create",
+        "sketch_type": "elastic",
+        "status": "completed"
+      },
+      "elastic_B": {
+        "memory_budget_kb": 512,
+        "node": "worker1",
+        "operation": "expand",
+        "sketch_type": "elastic",
+        "source": "elastic_A",
+        "sources": [
+          "elastic_A"
+        ],
+        "status": "completed"
+      },
+      "elastic_C": {
+        "memory_budget_kb": 192,
+        "node": "worker1",
+        "operation": "shrink",
+        "sketch_type": "elastic",
+        "source": "elastic_B",
+        "sources": [
+          "elastic_B"
+        ],
+        "status": "completed"
+      },
+      "elastic_D": {
+        "memory_budget_kb": 320,
+        "node": "worker2",
+        "operation": "create",
+        "sketch_type": "elastic",
+        "status": "completed"
+      },
+      "elastic_E": {
+        "memory_budget_kb": 512,
+        "node": "worker1",
+        "operation": "merge",
+        "sketch_type": "elastic",
+        "source": "elastic_C",
+        "sources": [
+          "elastic_C",
+          "elastic_D"
+        ],
+        "status": "completed"
+      },
+      "elastic_F": {
+        "memory_budget_kb": 384,
+        "node": "worker1",
+        "operation": "split",
+        "sketch_type": "elastic",
+        "source": "elastic_E",
+        "sources": [
+          "elastic_E"
+        ],
+        "status": "failed",
+        "error": "Only ReSketch supports partitioning"
+      },
+      "elastic_G": {
+        "memory_budget_kb": 128,
+        "node": "worker2",
+        "operation": "split",
+        "sketch_type": "elastic",
+        "source": "elastic_E",
+        "sources": [
+          "elastic_E"
+        ],
+        "status": "not_executed"
+      }
+    },
+    "waves": [
+      [
+        "elastic_A",
+        "elastic_D"
+      ],
+      [
+        "elastic_B"
+      ],
+      [
+        "elastic_C"
+      ],
+      [
+        "elastic_E"
+      ],
+      [
+        "elastic_F",
+        "elastic_G"
+      ]
+    ]
+  },
+  "metadata": {
+    "dag_name": "distributed_dag",
+    "distributed": true,
+    "repetitions": 1,
+    "master_seed": 2953753292,
+    "timestamp": 1792914514,
+    "success": false,
+    "original_yaml_file": "config.yaml",
+    "error": "Only ReSketch supports partitioning"
+  },
+  "results": [
+    {
+      "checkpoints": [
+        [
+          {
+            "aae": 2.764080477837158,
+            "aae_variance": 7.932792151964059,
+            "are": 1.8465963190291408,
+            "are_variance": 5.860713933995411,
+            "items_processed": 2000000,
+            "memory_kb": 256,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "elastic_A",
+            "throughput_mops": 17.494032348215214
+          },
+          {
+            "aae": 6.82746201663609,
+            "aae_variance": 30.78648200243574,
+            "are": 4.381889595647721,
+            "are_variance": 19.424494765433014,
+            "items_processed": 2000000,
+            "memory_kb": 448,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "elastic_B",
+            "throughput_mops": 17.24176100726092
+          },
+          {
+            "aae": 20.34442004915622,
+            "aae_variance": 35734.81545870383,
+            "are": 9.074174029654337,
+            "are_variance": 87.70351618335843,
+            "items_processed": 2000000,
+            "memory_kb": 192,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "elastic_C",
+            "throughput_mops": 11.201488955679135
+          },
+          {
+            "aae": 1.9149138830111105,
+            "aae_variance": 4.870532704831948,
+            "are": 1.280076599938892,
+            "are_variance": 3.4856285513296204,
+            "items_processed": 2000000,
+            "memory_kb": 320,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "elastic_D",
+            "throughput_mops": 16.96290946194652
+          },
+          {
+            "aae": 91.14643687668224,
+            "aae_variance": 25692.765795981613,
+            "are": 56.0658852839268,
+            "are_variance": 2163.15461047552,
+            "items_processed": 2000000,
+            "memory_kb": 368,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "elastic_E",
+            "throughput_mops": 17.265299191664592
+          }
+        ]
+      ],
+      "structural_operations": [
+        [
+          {
+            "aae": 2.764080477837158,
+            "aae_variance": 7.932792151964059,
+            "are": 1.8465963190291408,
+            "are_variance": 5.860713933995411,
+            "memory_kb": 448,
+            "metrics_latency_s": 0.027032232,
+            "network_latency_s": 0.00024827599999999866,
+            "operation": "expand",
+            "operation_latency_s": 0.001169228,
+            "sketch_name": "elastic_B"
+          },
+          {
+            "aae": 13.203544520242952,
+            "aae_variance": 20816.754679561844,
+            "are": 5.2013898032377215,
+            "are_variance": 33.90216720159956,
+            "memory_kb": 192,
+            "metrics_latency_s": 0.038407241,
+            "network_latency_s": 0.0004596920000000046,
+            "operation": "shrink",
+            "operation_latency_s": 0.006483566,
+            "sketch_name": "elastic_C"
+          },
+          {
+            "aae": 70.8057773421135,
+            "aae_variance": 30406.257485749295,
+            "are": 42.71847669274931,
+            "are_variance": 1517.1985217319739,
+            "memory_kb": 368,
+            "metrics_latency_s": 0.285742253,
+            "network_latency_s": 0.004014709000000012,
+            "operation": "merge",
+            "operation_latency_s": 0.005067734,
+            "sketch_name": "elastic_E"
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+distributed:
+  coordinator_ip: "127.0.0.1"
+  coordinator_port: 5000
+  
+nodes:
+  worker1:
+    ip: "127.0.0.1"
+    port: 5001
+    role: "worker"
+  worker2:
+    ip: "127.0.0.1"
+    port: 5002
+    role: "worker"
+
+datasets:
+  caida_full:
+    dataset_type: "caida_full"
+    caida_path: "data/CAIDA/caida_20180315-125910_5tuple.txt"
+    stream_size: 10000000
+    
+  zipf_1.1:
+    dataset_type: "zipf"
+    stream_size: 10000000
+    stream_diversity: 10000000
+    zipf_param: 1.1
+
+sketches:
+  # Create and ingest sketch A on worker1
+  A:
+    operation: "create"
+    sketch_type: "resketch"
+    node: "worker1"
+    memory_budget_kb: 256
+    datasets:
+      - {dataset: "caida_full", num_items: 2000000, start_offset: 0}
+    
+  # Expand A to B on worker1
+  B:
+    operation: "expand"
+    sketch_type: "resketch"
+    node: "worker1"
+    memory_budget_kb: 512
+    source: "A"
+    datasets:
+      - {dataset: "caida_full", num_items: 2000000, start_offset: 2000000}
+    
+  # Shrink B to C on worker1
+  C:
+    operation: "shrink"
+    sketch_type: "resketch"
+    node: "worker1"
+    memory_budget_kb: 192
+    source: "B"
+    datasets:
+      - {dataset: "caida_full", num_items: 2000000, start_offset: 4000000}
+    
+  # Create separate sketch D on worker2
+  D:
+    operation: "create"
+    sketch_type: "resketch"
+    node: "worker2"
+    memory_budget_kb: 320
+    datasets:
+      - {dataset: "caida_full", num_items: 2000000, start_offset: 6000000}
+    
+  # Merge C and D into E on worker1 (requires cross-worker transfer)
+  E:
+    operation: "merge"
+    sketch_type: "resketch"
+    node: "worker1"
+    sources: ["C", "D"]
+    memory_budget_kb: 512
+    datasets:
+      - {dataset: "caida_full", num_items: 2000000, start_offset: 8000000}
+    
+  # Split E into F and G on worker1
+  F:
+    operation: "split"
+    sketch_type: "resketch"
+    node: "worker1"
+    memory_budget_kb: 384
+    source: "E"
+    datasets:
+      - {dataset: "caida_full", num_items: 0, start_offset: 0}
+    
+  G:
+    operation: "split"
+    sketch_type: "resketch"
+    node: "worker2"
+    memory_budget_kb: 128
+    source: "E"
+    datasets:
+      - {dataset: "caida_full", num_items: 0, start_offset: 0}

@@ -1,0 +1,192 @@
+{
+  "config": {
+    "sketch_config": {
+      "sketch_type": "cms",
+      "depth": 4,
+      "epsilon": 0.009999999776482582,
+      "delta": 0.009999999776482582
+    },
+    "sketches": {
+      "cms_A": {
+        "memory_budget_kb": 256,
+        "node": "worker1",
+        "operation": "create",
+        "sketch_type": "cms",
+        "status": "completed"
+      },
+      "cms_B": {
+        "memory_budget_kb": 512,
+        "node": "worker1",
+        "operation": "expand",
+        "sketch_type": "cms",
+        "source": "cms_A",
+        "sources": [
+          "cms_A"
+        ],
+        "status": "completed"
+      },
+      "cms_C": {
+        "memory_budget_kb": 192,
+        "node": "worker1",
+        "operation": "shrink",
+        "sketch_type": "cms",
+        "source": "cms_B",
+        "sources": [
+          "cms_B"
+        ],
+        "status": "completed"
+      },
+      "cms_D": {
+        "memory_budget_kb": 320,
+        "node": "worker2",
+        "operation": "create",
+        "sketch_type": "cms",
+        "status": "completed"
+      },
+      "cms_E": {
+        "memory_budget_kb": 512,
+        "node": "worker1",
+        "operation": "merge",
+        "sketch_type": "cms",
+        "source": "cms_C",
+        "sources": [
+          "cms_C",
+          "cms_D"
+        ],
+        "status": "failed",
+        "error": "Operation failed: Cannot merge CMS sketches with different dimensions."
+      },
+      "cms_F": {
+        "memory_budget_kb": 384,
+        "node": "worker1",
+        "operation": "split",
+        "sketch_type": "cms",
+        "source": "cms_E",
+        "sources": [
+          "cms_E"
+        ],
+        "status": "not_executed"
+      },
+      "cms_G": {
+        "memory_budget_kb": 128,
+        "node": "worker2",
+        "operation": "split",
+        "sketch_type": "cms",
+        "source": "cms_E",
+        "sources": [
+          "cms_E"
+        ],
+        "status": "not_executed"
+      }
+    },
+    "waves": [
+      [
+        "cms_A",
+        "cms_D"
+      ],
+      [
+        "cms_B"
+      ],
+      [
+        "cms_C"
+      ],
+      [
+        "cms_E"
+      ],
+      [
+        "cms_F",
+        "cms_G"
+      ]
+    ]
+  },
+  "metadata": {
+    "dag_name": "distributed_dag",
+    "distributed": true,
+    "repetitions": 1,
+    "master_seed": 202511163,
+    "timestamp": 1792914658,
+    "success": false,
+    "original_yaml_file": "config.yaml",
+    "error": "Operation failed: Cannot merge CMS sketches with different dimensions."
+  },
+  "results": [
+    {
+      "checkpoints": [
+        [
+          {
+            "aae": 20.652587236718013,
+            "aae_variance": 197.65571430589176,
+            "are": 13.552805890708234,
+            "are_variance": 180.52449412880435,
+            "items_processed": 2000000,
+            "memory_kb": 256,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "cms_A",
+            "throughput_mops": 16.38528409452782
+          },
+          {
+            "aae": 48.45475660367276,
+            "aae_variance": 810.2378716358053,
+            "are": 31.577706541647487,
+            "are_variance": 832.072002019111,
+            "items_processed": 2000000,
+            "memory_kb": 256,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "cms_B",
+            "throughput_mops": 16.366353490764396
+          },
+          {
+            "aae": 235.82566252918008,
+            "aae_variance": 27213.650818589296,
+            "are": 151.59274371987033,
+            "are_variance": 24079.13565743209,
+            "items_processed": 2000000,
+            "memory_kb": 192,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "cms_C",
+            "throughput_mops": 9.141256012689707
+          },
+          {
+            "aae": 15.543486517280668,
+            "aae_variance": 128.34082710896257,
+            "are": 10.131681623021297,
+            "are_variance": 112.17684629488777,
+            "items_processed": 2000000,
+            "memory_kb": 320,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "cms_D",
+            "throughput_mops": 16.246081475609486
+          }
+        ]
+      ],
+      "structural_operations": [
+        [
+          {
+            "aae": 20.652587236718013,
+            "aae_variance": 197.65571430589176,
+            "are": 13.552805890708234,
+            "are_variance": 180.52449412880435,
+            "memory_kb": 256,
+            "metrics_latency_s": 0.016082952,
+            "network_latency_s": 0.020154232999999997,
+            "operation": "expand",
+            "operation_latency_s": 2.3506e-05,
+            "sketch_name": "cms_B"
+          },
+          {
+            "aae": 150.16990542008799,
+            "aae_variance": 11621.985057303631,
+            "are": 97.77632848005753,
+            "are_variance": 10181.973662224376,
+            "memory_kb": 192,
+            "metrics_latency_s": 0.04316107,
+            "network_latency_s": 0.020120224,
+            "operation": "shrink",
+            "operation_latency_s": 0.000891559,
+            "sketch_name": "cms_C"
+          }
+        ]
+      ]
+    }
+  ]
+}

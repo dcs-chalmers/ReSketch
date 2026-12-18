@@ -1,0 +1,236 @@
+{
+  "config": {
+    "sketch_config": {
+      "sketch_type": "resketch",
+      "depth": 4,
+      "kll_k": 10
+    },
+    "sketches": {
+      "A": {
+        "memory_budget_kb": 256,
+        "node": "worker1",
+        "operation": "create",
+        "sketch_type": "resketch",
+        "status": "completed"
+      },
+      "B": {
+        "memory_budget_kb": 512,
+        "node": "worker1",
+        "operation": "expand",
+        "sketch_type": "resketch",
+        "source": "A",
+        "sources": [
+          "A"
+        ],
+        "status": "completed"
+      },
+      "C": {
+        "memory_budget_kb": 192,
+        "node": "worker1",
+        "operation": "shrink",
+        "sketch_type": "resketch",
+        "source": "B",
+        "sources": [
+          "B"
+        ],
+        "status": "completed"
+      },
+      "D": {
+        "memory_budget_kb": 320,
+        "node": "worker2",
+        "operation": "create",
+        "sketch_type": "resketch",
+        "status": "completed"
+      },
+      "E": {
+        "memory_budget_kb": 512,
+        "node": "worker1",
+        "operation": "merge",
+        "sketch_type": "resketch",
+        "source": "C",
+        "sources": [
+          "C",
+          "D"
+        ],
+        "status": "completed"
+      },
+      "F": {
+        "memory_budget_kb": 384,
+        "node": "worker1",
+        "operation": "split",
+        "sketch_type": "resketch",
+        "source": "E",
+        "sources": [
+          "E"
+        ],
+        "status": "completed"
+      },
+      "G": {
+        "memory_budget_kb": 128,
+        "node": "worker2",
+        "operation": "split",
+        "sketch_type": "resketch",
+        "source": "E",
+        "sources": [
+          "E"
+        ],
+        "status": "completed"
+      }
+    },
+    "waves": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "B"
+      ],
+      [
+        "C"
+      ],
+      [
+        "E"
+      ],
+      [
+        "F",
+        "G"
+      ]
+    ]
+  },
+  "metadata": {
+    "dag_name": "distributed_dag",
+    "distributed": true,
+    "repetitions": 1,
+    "master_seed": 3984842150,
+    "timestamp": 1792914803,
+    "success": true,
+    "original_yaml_file": "config.yaml"
+  },
+  "results": [
+    {
+      "checkpoints": [
+        [
+          {
+            "aae": 5.544935554856964,
+            "aae_variance": 269.5126145588773,
+            "are": 0.9859949918533414,
+            "are_variance": 0.6006228347650019,
+            "items_processed": 2000000,
+            "memory_kb": 255,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "A",
+            "throughput_mops": 2.9759811655151682
+          },
+          {
+            "aae": 5.637807028480844,
+            "aae_variance": 353.9895579288842,
+            "are": 0.9760040345216943,
+            "are_variance": 0.34579011572494367,
+            "items_processed": 2000000,
+            "memory_kb": 511,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "B",
+            "throughput_mops": 2.725136883898192
+          },
+          {
+            "aae": 8.052327464752523,
+            "aae_variance": 1352.2362768866685,
+            "are": 0.998912163531703,
+            "are_variance": 0.31391930510984556,
+            "items_processed": 2000000,
+            "memory_kb": 191,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "C",
+            "throughput_mops": 3.094958207850832
+          },
+          {
+            "aae": 5.225167139903182,
+            "aae_variance": 200.1845962704203,
+            "are": 0.9800512241348389,
+            "are_variance": 0.5299162768645188,
+            "items_processed": 2000000,
+            "memory_kb": 319,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "D",
+            "throughput_mops": 2.9143844061665636
+          },
+          {
+            "aae": 7.635661233787806,
+            "aae_variance": 1276.0777687484142,
+            "are": 0.9947186252457292,
+            "are_variance": 0.7528524423151305,
+            "items_processed": 2000000,
+            "memory_kb": 511,
+            "query_throughput_mops": 0.0,
+            "sketch_name": "E",
+            "throughput_mops": 2.6324497132410665
+          }
+        ]
+      ],
+      "structural_operations": [
+        [
+          {
+            "aae": 5.5461930210625585,
+            "aae_variance": 269.56121735224303,
+            "are": 0.9863736313079359,
+            "are_variance": 0.6007287998863425,
+            "memory_kb": 511,
+            "metrics_latency_s": 0.147053389,
+            "network_latency_s": 0.020689774999999994,
+            "operation": "expand",
+            "operation_latency_s": 0.008773839,
+            "sketch_name": "B"
+          },
+          {
+            "aae": 6.512054931157936,
+            "aae_variance": 493.34041538967614,
+            "are": 0.9992253926991742,
+            "are_variance": 0.368080306143465,
+            "memory_kb": 191,
+            "metrics_latency_s": 0.249731058,
+            "network_latency_s": 0.02057771499999994,
+            "operation": "shrink",
+            "operation_latency_s": 0.013450985,
+            "sketch_name": "C"
+          },
+          {
+            "aae": 7.560944980212074,
+            "aae_variance": 1151.0456248577536,
+            "are": 0.99714246344279,
+            "are_variance": 0.44310498862359005,
+            "memory_kb": 511,
+            "metrics_latency_s": 0.727946352,
+            "network_latency_s": 0.28250405300000003,
+            "operation": "merge",
+            "operation_latency_s": 0.058658544,
+            "sketch_name": "E"
+          },
+          {
+            "aae": 7.828027399365412,
+            "aae_variance": 1255.8758084598046,
+            "are": 1.0034128492741687,
+            "are_variance": 0.9417439776416083,
+            "memory_kb": 383,
+            "metrics_latency_s": 0.716302022,
+            "network_latency_s": 0.24813039599999998,
+            "operation": "split",
+            "operation_latency_s": 0.061487226,
+            "sketch_name": "F"
+          },
+          {
+            "aae": 7.762471524651516,
+            "aae_variance": 1443.0969148901013,
+            "are": 1.0013773439055471,
+            "are_variance": 0.295898447964416,
+            "memory_kb": 127,
+            "metrics_latency_s": 0.716302022,
+            "network_latency_s": 0.24813039599999998,
+            "operation": "split",
+            "operation_latency_s": 0.061487226,
+            "sketch_name": "G"
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+	"version": 8,
+	"include": [
+		"CMakePresets.json"
+	],
+	"configurePresets": [
+		{
+			"name": "mac-debug",
+			"displayName": "macOS Debug (Homebrew GCC 14)",
+			"inherits": "debug",
+			"binaryDir": "${sourceDir}/build/debug",
+			"cacheVariables": {
+				"CMAKE_C_COMPILER": "/opt/homebrew/bin/gcc-14",
+				"CMAKE_CXX_COMPILER": "/opt/homebrew/bin/g++-14"
+			}
+		},
+		{
+			"name": "mac-release",
+			"displayName": "macOS Release (Homebrew GCC 14)",
+			"inherits": "release",
+			"binaryDir": "${sourceDir}/build/release",
+			"cacheVariables": {
+				"CMAKE_C_COMPILER": "/opt/homebrew/bin/gcc-14",
+				"CMAKE_CXX_COMPILER": "/opt/homebrew/bin/g++-14"
+			}
+		},
+		{
+			"name": "linux-debug",
+			"displayName": "Linux Debug (GCC 14)",
+			"inherits": "debug",
+			"binaryDir": "${sourceDir}/build/debug",
+			"cacheVariables": {
+				"CMAKE_C_COMPILER": "/usr/bin/gcc",
+				"CMAKE_CXX_COMPILER": "/usr/bin/g++"
+			}
+		},
+		{
+			"name": "linux-release",
+			"displayName": "Linux Release (GCC 14)",
+			"inherits": "release",
+			"binaryDir": "${sourceDir}/build/release",
+			"cacheVariables": {
+				"CMAKE_C_COMPILER": "/usr/bin/gcc",
+				"CMAKE_CXX_COMPILER": "/usr/bin/g++"
+			}
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "mac-debug",
+			"displayName": "Build macOS Debug",
+			"configurePreset": "mac-debug",
+			"jobs": 20
+		},
+		{
+			"name": "mac-release",
+			"displayName": "Build macOS Release",
+			"configurePreset": "mac-release",
+			"jobs": 20
+		},
+		{
+			"name": "linux-debug",
+			"displayName": "Build Linux Debug",
+			"configurePreset": "linux-debug",
+			"jobs": 20
+		},
+		{
+			"name": "linux-release",
+			"displayName": "Build Linux Release",
+			"configurePreset": "linux-release",
+			"jobs": 20
+		}
+	]
+}

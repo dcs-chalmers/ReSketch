@@ -1,0 +1,333 @@
+{
+  "config": {
+    "base_sketch_config": {
+      "resketch": {
+        "depth": 4,
+        "kll_k": 50,
+        "width": 218
+      }
+    },
+    "experiment": {
+      "caida_path": "data/CAIDA/caida_20180315-125910_5tuple.txt",
+      "dataset_type": "caida_full",
+      "imc_path": "data/IMC/imc_data",
+      "memory_budget_kb": 512,
+      "output_file": "output/performance_breakdown_results.json",
+      "repetitions": 10,
+      "seed": 20261022,
+      "stream_diversity": 10000,
+      "stream_size": 20000000,
+      "timed_batch_items": 65536,
+      "total_items": 20000000,
+      "zipf_param": 1.100000023841858
+    }
+  },
+  "metadata": {
+    "experiment_type": "performance_breakdown",
+    "timestamp": "2026-10-24T16:12:16Z"
+  },
+  "results": {
+    "ReSketch": [
+      {
+        "repetition_id": 0,
+        "results": [
+          {
+            "algorithm": "ReSketch",
+            "query": {
+              "kll_estimate_ns": 754.7959682480795,
+              "median_ns": 10.061424915012,
+              "partition_hash_ns": 3.203851059310427,
+              "phase_total_ns": 834.1013752822121,
+              "placement_ns": 4.7839031718281,
+              "query_ns": 876.7402812845706,
+              "ring_lookup_ns": 61.256227887982114,
+              "throughput_mops": 1.1405886342245315
+            },
+            "update": {
+              "compaction_ns": 125.3419239269583,
+              "counter_ns": 4.89862105,
+              "kll_insertion_ns": 41.8923358730417,
+              "kll_update_ns": 167.2342598,
+              "partition_hash_ns": 3.24773575,
+              "phase_total_ns": 240.26591985,
+              "placement_ns": 2.36941945,
+              "ring_lookup_ns": 62.5158838,
+              "throughput_mops": 3.6940107774452593,
+              "update_ns": 270.70846845
+            }
+          }
+        ]
+      },
+      {
+        "repetition_id": 1,
+        "results": [
+          {
+            "algorithm": "ReSketch",
+            "query": {
+              "kll_estimate_ns": 751.9474184504455,
+              "median_ns": 10.05022101205162,
+              "partition_hash_ns": 3.2034348896285327,
+              "phase_total_ns": 830.9967677167663,
+              "placement_ns": 4.8109224838313756,
+              "query_ns": 896.0825476889127,
+              "ring_lookup_ns": 60.984770880809194,
+              "throughput_mops": 1.1159686153681945
+            },
+            "update": {
+              "compaction_ns": 124.93035214519331,
+              "counter_ns": 5.20705695,
+              "kll_insertion_ns": 41.105072254806686,
+              "kll_update_ns": 166.0354244,
+              "partition_hash_ns": 3.25767765,
+              "phase_total_ns": 239.4531183,
+              "placement_ns": 2.3659162,
+              "ring_lookup_ns": 62.5870431,
+              "throughput_mops": 3.6853012848182876,
+              "update_ns": 271.34823525
+            }
+          }
+        ]
+      },
+      {
+        "repetition_id": 2,
+        "results": [
+          {
+            "algorithm": "ReSketch",
+            "query": {
+              "kll_estimate_ns": 766.518127409435,
+              "median_ns": 10.042842410093412,
+              "partition_hash_ns": 3.534141772575283,
+              "phase_total_ns": 849.774741672041,
+              "placement_ns": 5.013131931555946,
+              "query_ns": 888.439288724685,
+              "ring_lookup_ns": 64.66649814838131,
+              "throughput_mops": 1.1255693131665254
+            },
+            "update": {
+              "compaction_ns": 125.0527781242096,
+              "counter_ns": 4.91298515,
+              "kll_insertion_ns": 41.829134475790404,
+              "kll_update_ns": 166.8819126,
+              "partition_hash_ns": 3.25536165,
+              "phase_total_ns": 239.3247676,
+              "placement_ns": 2.3796044,
+              "ring_lookup_ns": 61.8949038,
+              "throughput_mops": 3.6492210823082813,
+              "update_ns": 274.03108155
+            }
+          }
+        ]
+      },
+      {
+        "repetition_id": 3,
+        "results": [
+          {
+            "algorithm": "ReSketch",
+            "query": {
+              "kll_estimate_ns": 752.5808421621216,
+              "median_ns": 10.052001026487806,
+              "partition_hash_ns": 3.2299524912993625,
+              "phase_total_ns": 832.0417159646727,
+              "placement_ns": 4.778534294592389,
+              "query_ns": 876.7255894375558,
+              "ring_lookup_ns": 61.40038599017147,
+              "throughput_mops": 1.140607747792018
+            },
+            "update": {
+              "compaction_ns": 125.38336657634403,
+              "counter_ns": 5.14795115,
+              "kll_insertion_ns": 41.63195707365596,
+              "kll_update_ns": 167.01532365,
+              "partition_hash_ns": 3.2516212,
+              "phase_total_ns": 240.28122845,
+              "placement_ns": 2.4181487,
+              "ring_lookup_ns": 62.44818375,
+              "throughput_mops": 3.698176655419624,
+              "update_ns": 270.403524
+            }
+          }
+        ]
+      },
+      {
+        "repetition_id": 4,
+        "results": [
+          {
+            "algorithm": "ReSketch",
+            "query": {
+              "kll_estimate_ns": 731.5105498533795,
+              "median_ns": 10.056669239293722,
+              "partition_hash_ns": 3.253434841571987,
+              "phase_total_ns": 811.3787567002838,
+              "placement_ns": 4.85710097929628,
+              "query_ns": 875.6080959900657,
+              "ring_lookup_ns": 61.70100178674235,
+              "throughput_mops": 1.1420634466259498
+            },
+            "update": {
+              "compaction_ns": 124.65585768892305,
+              "counter_ns": 4.9383805,
+              "kll_insertion_ns": 40.814233561076954,
+              "kll_update_ns": 165.47009125,
+              "partition_hash_ns": 3.2485723,
+              "phase_total_ns": 238.0613501,
+              "placement_ns": 2.37516245,
+              "ring_lookup_ns": 62.0291436,
+              "throughput_mops": 3.7056070503365914,
+              "update_ns": 269.8613173
+            }
+          }
+        ]
+      },
+      {
+        "repetition_id": 5,
+        "results": [
+          {
+            "algorithm": "ReSketch",
+            "query": {
+              "kll_estimate_ns": 732.4539863384853,
+              "median_ns": 10.063370243963858,
+              "partition_hash_ns": 3.180435988201157,
+              "phase_total_ns": 811.4378345336256,
+              "placement_ns": 4.769214208205944,
+              "query_ns": 852.660224846964,
+              "ring_lookup_ns": 60.970827754769374,
+              "throughput_mops": 1.17280010355764
+            },
+            "update": {
+              "compaction_ns": 125.01563524969482,
+              "counter_ns": 4.9701031,
+              "kll_insertion_ns": 42.54461045030518,
+              "kll_update_ns": 167.5602457,
+              "partition_hash_ns": 3.24895075,
+              "phase_total_ns": 240.44108025,
+              "placement_ns": 2.36707655,
+              "ring_lookup_ns": 62.29470415,
+              "throughput_mops": 3.6549471266458,
+              "update_ns": 273.60176915
+            }
+          }
+        ]
+      },
+      {
+        "repetition_id": 6,
+        "results": [
+          {
+            "algorithm": "ReSketch",
+            "query": {
+              "kll_estimate_ns": 726.4547139145805,
+              "median_ns": 10.050420927279875,
+              "partition_hash_ns": 3.2793478919035293,
+              "phase_total_ns": 806.4612947778875,
+              "placement_ns": 4.824309115077164,
+              "query_ns": 891.9832369158847,
+              "ring_lookup_ns": 61.85250292904643,
+              "throughput_mops": 1.1210973016237316
+            },
+            "update": {
+              "compaction_ns": 124.47602564038296,
+              "counter_ns": 5.3133453,
+              "kll_insertion_ns": 41.36991690961704,
+              "kll_update_ns": 165.84594255,
+              "partition_hash_ns": 3.2437738,
+              "phase_total_ns": 238.61433135,
+              "placement_ns": 2.37596075,
+              "ring_lookup_ns": 61.83530895,
+              "throughput_mops": 3.703490556848852,
+              "update_ns": 270.0155393
+            }
+          }
+        ]
+      },
+      {
+        "repetition_id": 7,
+        "results": [
+          {
+            "algorithm": "ReSketch",
+            "query": {
+              "kll_estimate_ns": 698.7520993501794,
+              "median_ns": 10.038172275025687,
+              "partition_hash_ns": 3.2475584872184005,
+              "phase_total_ns": 778.9502710869717,
+              "placement_ns": 4.794435244285837,
+              "query_ns": 820.1069392690215,
+              "ring_lookup_ns": 62.11800573026245,
+              "throughput_mops": 1.2193531747107529
+            },
+            "update": {
+              "compaction_ns": 124.08573189865126,
+              "counter_ns": 4.8803998,
+              "kll_insertion_ns": 38.11790285134873,
+              "kll_update_ns": 162.20363475,
+              "partition_hash_ns": 3.2501783,
+              "phase_total_ns": 234.75681755,
+              "placement_ns": 2.3671758,
+              "ring_lookup_ns": 62.0554289,
+              "throughput_mops": 3.7051351270830257,
+              "update_ns": 269.89568955
+            }
+          }
+        ]
+      },
+      {
+        "repetition_id": 8,
+        "results": [
+          {
+            "algorithm": "ReSketch",
+            "query": {
+              "kll_estimate_ns": 694.0874311950413,
+              "median_ns": 10.013734560633424,
+              "partition_hash_ns": 3.259032467963104,
+              "phase_total_ns": 774.2920665371703,
+              "placement_ns": 4.805254694884188,
+              "query_ns": 812.8461200587059,
+              "ring_lookup_ns": 62.12661361864824,
+              "throughput_mops": 1.2302451538155554
+            },
+            "update": {
+              "compaction_ns": 123.83216951578231,
+              "counter_ns": 5.13712845,
+              "kll_insertion_ns": 37.77055388421769,
+              "kll_update_ns": 161.6027234,
+              "partition_hash_ns": 3.251755,
+              "phase_total_ns": 234.3028147,
+              "placement_ns": 2.3701157,
+              "ring_lookup_ns": 61.94109215,
+              "throughput_mops": 3.7808359204810587,
+              "update_ns": 264.49177405
+            }
+          }
+        ]
+      },
+      {
+        "repetition_id": 9,
+        "results": [
+          {
+            "algorithm": "ReSketch",
+            "query": {
+              "kll_estimate_ns": 692.2907084592015,
+              "median_ns": 10.038870056062766,
+              "partition_hash_ns": 3.2173040085886657,
+              "phase_total_ns": 771.5770514618321,
+              "placement_ns": 4.788113886323203,
+              "query_ns": 812.4481705353787,
+              "ring_lookup_ns": 61.24205505165598,
+              "throughput_mops": 1.230847746682758
+            },
+            "update": {
+              "compaction_ns": 124.00759805836591,
+              "counter_ns": 4.8635979,
+              "kll_insertion_ns": 37.86828219163408,
+              "kll_update_ns": 161.87588025,
+              "partition_hash_ns": 3.24910565,
+              "phase_total_ns": 234.2905387,
+              "placement_ns": 2.36544875,
+              "ring_lookup_ns": 61.93650615,
+              "throughput_mops": 3.795653558773747,
+              "update_ns": 263.4592395
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

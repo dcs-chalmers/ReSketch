@@ -1,0 +1,29 @@
+#!/usr/bin/env sh
+
+set -eu
+
+case "$(uname -s)" in
+    Darwin)
+        if [ -x /opt/homebrew/opt/llvm/bin/clangd ]; then
+            exec /opt/homebrew/opt/llvm/bin/clangd \
+                --query-driver='/opt/homebrew/bin/g++-*,/opt/homebrew/Cellar/gcc@14/*/bin/g++-*' \
+                "$@"
+        fi
+        if [ -x /usr/local/opt/llvm/bin/clangd ]; then
+            exec /usr/local/opt/llvm/bin/clangd \
+                --query-driver='/usr/local/bin/g++-*,/usr/local/Cellar/gcc@14/*/bin/g++-*' \
+                "$@"
+        fi
+        ;;
+    Linux)
+        if command -v clangd-22 >/dev/null 2>&1; then
+            exec clangd-22 --query-driver='/usr/bin/g++,/usr/bin/g++-*' "$@"
+        fi
+        if command -v clangd >/dev/null 2>&1; then
+            exec clangd --query-driver='/usr/bin/g++,/usr/bin/g++-*' "$@"
+        fi
+        ;;
+esac
+
+echo "clangd was not found for $(uname -s). Install clangd 22+ or put clangd on PATH." >&2
+exit 127

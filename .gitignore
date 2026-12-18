@@ -1,0 +1,55 @@
+# data folder
+data/
+
+# python venv folder
+venv/
+
+# experimental folder
+experiments/
+output/
+output_old/
+old_output/
+
+
+# fonts
+notebooks/fonts
+
+# Build directories and binary files
+build/
+out/
+out/coverage/*
+cmake-build-*/
+conan-cache/
+
+# User spesific settings
+# CMakeUserPresets.json
+
+# IDE files
+.vs/
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.bak
+*.swp
+*~
+_ReSharper*
+*.log
+
+# OS Generated Files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.Trash-*
+$RECYCLE.BIN/
+.TemporaryItems
+ehthumbs.db
+Thumbs.db
+
+# Python cache
+__pycache__/

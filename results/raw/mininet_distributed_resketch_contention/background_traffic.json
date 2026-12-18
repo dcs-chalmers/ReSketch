@@ -1,0 +1,22 @@
+{
+  "load_fraction": 0.8,
+  "datagram_bytes": 1200,
+  "capacity_bps": {
+    "coordinator_to_worker1": 906729607.39449,
+    "worker1_to_coordinator": 905906590.9983516,
+    "coordinator_to_worker2": 904621723.363516,
+    "worker2_to_coordinator": 905764603.3631573
+  },
+  "target_bps": {
+    "coordinator_to_worker1": 725383685.9155921,
+    "worker1_to_coordinator": 724725272.7986813,
+    "coordinator_to_worker2": 723697378.6908128,
+    "worker2_to_coordinator": 724611682.6905259
+  },
+  "receiver_bps_before_dag": {
+    "coordinator_to_worker1": 750503764.5813673,
+    "worker1_to_coordinator": 749439332.0739502,
+    "coordinator_to_worker2": 748434034.7058342,
+    "worker2_to_coordinator": 749528034.7829016
+  }
+}
